@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+    <!--/**
+    * @file     delete.ejs
+    * @author   Nathan Levasseur
+    * @version  1
+    * @date     21/10/2025
+    * @brief    code pour la page de suppression
+    */-->
+<html lang="fr">
+<%- include('../partials/head', { title: "Supprimer un pays" }) %>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container mt-4">
+    <h1>Supprimer un pays</h1>
+    <% if (typeof success !== 'undefined' && success) { %>
+      <div class="alert alert-success">Le pays "<%= Pays %>" a été supprimé.</div>
+    <% } %>
+    <form method="POST" action="/delete" class="row g-3">
+      <div class="col-md-6">
+        <label for="Pays" class="form-label">Nom du pays à supprimer</label>
+        <input type="text" class="form-control" id="Pays" name="Pays" required>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-danger">Supprimer</button>
+      </div>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

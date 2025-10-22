@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+    <!--/**
+    * @file     insert.ejs
+    * @author   Nathan Levasseur
+    * @version  1
+    * @date     21/10/2025
+    * @brief    code pour la page d'insertion
+    */-->
+<html lang="fr">
+<%- include('../partials/head', { title: "Insérer un pays" }) %>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container mt-4">
+    <h1>Insérer un nouveau pays</h1>
+    <form method="POST" action="/insert" class="row g-3">
+      <div class="col-md-6">
+        <label for="Pays" class="form-label">Pays</label>
+        <input type="text" class="form-control" id="Pays" name="Pays" required>
+      </div>
+      <div class="col-md-6">
+        <label for="Capitale" class="form-label">Capitale</label>
+        <input type="text" class="form-control" id="Capitale" name="Capitale" required>
+      </div>
+      <div class="col-md-4">
+        <label for="NbHab" class="form-label">Nombre d'habitants</label>
+        <input type="number" class="form-control" id="NbHab" name="NbHab" required>
+      </div>
+      <div class="col-md-4">
+        <label for="DensitePop" class="form-label">Densité de population</label>
+        <input type="number" class="form-control" id="DensitePop" name="DensitePop" required>
+      </div>
+      <div class="col-md-4">
+        <label for="PIB" class="form-label">PIB</label>
+        <input type="number" class="form-control" id="PIB" name="PIB" required>
+      </div>
+      <div class="col-md-6">
+        <label for="dejaVisite" class="form-label">Déjà visité</label>
+        <select class="form-select" id="dejaVisite" name="dejaVisite" required>
+          <option value="">Choisir...</option>
+          <option value="O">Oui</option>
+          <option value="N">Non</option>
+        </select>
+      </div>
+      <div class="col-md-12">
+        <label for="Commentaires" class="form-label">Commentaires</label>
+        <textarea class="form-control" id="Commentaires" name="Commentaires" rows="3"></textarea>
+      </div>
+      <div class="col-12">
+        <button type="submit" class="btn btn-primary">Insérer</button>
+      </div>
+    </form>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

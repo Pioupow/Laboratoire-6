@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+    <!--/**
+    * @file     requete.ejs
+    * @author   Nathan Levasseur
+    * @version  1
+    * @date     21/10/2025
+    * @brief    code pour la page des requêtes
+    */-->
+<html lang="fr">
+<%- include('../partials/head' , { title: "affiche données" }) %>
+
+    <body>
+        <%- include('../partials/header', { title: "Résultats de la requête" }) %>
+
+            <main class="container mt-4">
+                <h1>Résultats de la requête</h1>
+
+                <% if (rows && rows.length) { %>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <% Object.keys(rows[0]).forEach(function(col){ %>
+                                        <th>
+                                            <%= col %>
+                                        </th>
+                                        <% }); %>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% rows.forEach(function(row){ %>
+                                    <tr>
+                                        <% Object.keys(row).forEach(function(col){ %>
+                                            <td>
+                                                <%= row[col] %>
+                                            </td>
+                                            <% }); %>
+                                    </tr>
+                                    <% }); %>
+                            </tbody>
+                        </table>
+                    </div>
+                    <% } else { %>
+                        <p class="text-muted">Aucune ligne trouvée.</p>
+                        <% } %>
+
+            </main>
+
+            <%- include('../partials/footer') %>
+
+</html>
